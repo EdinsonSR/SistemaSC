@@ -1,0 +1,196 @@
+<%- include('../views/partials/_header') %>
+
+<div class="container">
+  <!--div class="row">
+    <div class="col-md-5">
+      <div class="card">
+        <div class="card-body">
+          <form action="/update/<%= data.id_producto %>" method="post">
+            <div class="form-group">
+              <input type="text" name="nombre" class="form-control" value="<%= data.nombre %>" >
+            </div>
+            <div class="form-group">
+              <input type="text" name="descripcion" class="form-control" value="<%= data.descripcion %>" >
+            </div>
+            <div class="form-group">
+              <input type="number" name="categoria_productos" class="form-control" value="<%= data.categoria_productos %>" >
+            </div>
+            <button type="submit" class="btn btn-primary">modificar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div-->
+    <div class="card mt-4">
+      <form action="/update/<%= data.id_producto %>" method="post">
+        <div class="row" style="padding: 10px;">
+          <div class="col-md-12">
+            <div class="form-group">
+              <a href="/" class="btn btn-dark" style="border-radius: 5px;"><i class="bi bi-arrow-left"></i></a>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <input type="text" name="nombre_producto" class="form-control" value="<%= data.nombre_producto %>" >
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <input type="text" name="descripcion_producto" class="form-control" value="<%= data.descripcion_producto %>" >
+            </div>
+          </div>
+          <!--div class="col-md-3">
+            <div class="form-group">
+              <input type="text" name="categoria_inventario" class="form-control" value="<%= data.catNombre %>" >
+            </div>
+          </div-->
+
+          <div class="col-md-3">
+            <div class="dropdown w-100">
+              <input type="hidden" id="catNombre" name="categoria_inventario" value="<%= data.categoria_inventario %>">
+              <button class="btn dropdown-toggle w-100 text-start mb-3"  type="button" id="dropdownCategoria" data-bs-toggle="dropdown"  style="border-color: #c5c5c5;">
+                Categoria
+              </button>
+              <div class="dropdown-menu w-100"  aria-labelledby="dropdown" >
+                <a class="dropdown-item catNombre" href="" data-value="1">Herramientas</a>
+                <a class="dropdown-item catNombre" href="" data-value="2">Materiales</a>
+              </div>
+            </div>
+          </div>
+          <!--div-- class="col-md-3">
+            <div class="form-group">
+              <input type="text" name="estado_inventario" class="form-control" value="<%= data.nombre_estado %>" >
+            </div>
+          </div-->
+           <div class="col-md-3">
+            <div class="dropdown w-100">
+              <input type="hidden" id="nombre_estado" name="estado_inventario" value="<%= data.estado_inventario %>">
+              <button class="btn dropdown-toggle w-100 text-start mb-3"  type="button" id="dropdownEstado" data-bs-toggle="dropdown"  style="border-color: #c5c5c5;">
+                Estado
+              </button>
+              <div class="dropdown-menu w-100"  aria-labelledby="dropdown" >
+                <a class="dropdown-item nombre_estado" href="" data-value="1">Nuevo</a>
+                <a class="dropdown-item nombre_estado" href="" data-value="2">Usado</a>
+                <a class="dropdown-item nombre_estado" href="" data-value="3">Averiado</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group">
+              <input type="text" name="cantidad" class="form-control" value="<%= data.cantidad %>" >
+            </div>
+          </div>
+          <!--div class="col-md-3">
+            <div class="form-group">
+              <input type="text" name="ubicacion_inventario" class="form-control" value="<%= data.descripcion %>" >
+            </div>
+          </div-->
+          <div class="col-md-3">
+            <div class="dropdown w-100">
+              <input type="hidden" id="descripcion" name="ubicacion_inventario" value="<%= data.ubicacion_inventario %>">
+              <button class="btn dropdown-toggle w-100 text-start mb-3"  type="button" id="dropdownUbicacion" data-bs-toggle="dropdown"  style="border-color: #c5c5c5;">
+                Ubicacion
+              </button>
+              <div class="dropdown-menu w-100"  aria-labelledby="dropdown" >
+                <a class="dropdown-item descripcion" href="" data-value="1">Almacén</a>
+                <a class="dropdown-item descripcion" href="" data-value="2">Casa</a>
+                <a class="dropdown-item descripcion" href="" data-value="3">Oficina</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12 d-flex justify-content-end">
+            <div class="form-group">
+              <button type="submit" class="btn btn-success" style="border-radius: 5px;">Modificar Producto</button>
+            </div>
+          </div>
+        </div>
+      </form>
+</div>
+
+<script>
+
+  /*CATEGORIA*/
+  const buttonCat = document.getElementById('dropdownCategoria');
+  const inputHiddenCat = document.getElementById('catNombre');
+
+  const categorias = {
+    "1": "Herramientas",
+    "2": "Materiales"
+  };
+
+  const valorDB = inputHiddenCat.value;
+
+  if (categorias[valorDB]) {
+    buttonCat.textContent = categorias[valorDB];
+  }
+  document.querySelectorAll('.catNombre').forEach(item => {
+    item.addEventListener('click', function(e) {
+      e.preventDefault();
+
+      const texto = this.textContent;
+      const valor = this.dataset.value;
+
+      buttonCat.textContent = texto;
+      inputHiddenCat.value = valor;
+    });
+  });
+
+
+  /*ESTADO*/
+  const buttonEstado = document.getElementById('dropdownEstado');
+  const inputHiddenEstado = document.getElementById('nombre_estado');
+
+  const estados = {
+    "1": "Nuevo",
+    "2": "Usado",
+    "3": "Averiado"
+  };
+  const valorDBEstado = inputHiddenEstado.value;
+
+  if (estados[valorDBEstado]) {
+    buttonEstado.textContent = estados[valorDBEstado];
+  }
+    document.querySelectorAll('.nombre_estado').forEach(item => {
+    item.addEventListener('click', function(e) {
+      e.preventDefault();
+
+      const textoEstado = this.textContent;
+      const valorEstado = this.dataset.value;
+
+      buttonEstado.textContent = textoEstado;
+      inputHiddenEstado.value = valorEstado;
+    });
+  });
+
+  /*UBICACION*/
+  const buttonUbicacion = document.getElementById('dropdownUbicacion');
+  const inputHiddenUbicacion = document.getElementById('descripcion');
+
+  const ubicaciones = {
+    "1": "Almacén",
+    "2": "Casa",
+    "3": "Oficina"
+  };
+  const valorDBUbicaciones = inputHiddenUbicacion.value;
+
+  if (ubicaciones[valorDBUbicaciones]) {
+    buttonUbicacion.textContent = ubicaciones[valorDBUbicaciones];
+  }
+    document.querySelectorAll('.descripcion').forEach(item => {
+    item.addEventListener('click', function(e) {
+      e.preventDefault();
+
+      const textoUbicacion = this.textContent;
+      const valorUbicacion = this.dataset.value;
+
+      buttonUbicacion.textContent = textoUbicacion;
+      inputHiddenUbicacion.value = valorUbicacion;
+    });
+  });
+
+</script>
+
+
+
+
+<%- include('../views/partials/_footer') %>

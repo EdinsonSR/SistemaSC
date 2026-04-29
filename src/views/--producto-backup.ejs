@@ -1,0 +1,224 @@
+
+  <div class="container py-4">
+  <div class="card shadow-sm border-0">
+      <form action="/add" method="post">
+        <div class="row" style="padding: 10px;">
+          <div class="col-12 col-md-6">
+            <div class="form-floating mb-3">
+              <input type="text" name="nombre_producto" class="form-control" placeholder="Nombre">
+              <label>Nombre del producto</label>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="form-floating mb-3">
+              <input type="text" name="descripcion_producto" class="form-control" placeholder="Descripcion">
+              <label>Descripción del producto</label>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="dropdown w-100">
+              <button class="btn dropdown-toggle w-100 text-start mb-3"  type="button" id="dropdownCategoria" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="border-color: #c5c5c5;">
+                Categoria
+              </button>
+              <div class="dropdown-menu w-100"  aria-labelledby="dropdown">
+                <a class="dropdown-item categoria_inventario" href="" data-value="1">Herramientas</a>
+                <a class="dropdown-item categoria_inventario" href="" data-value="2">Materiales</a>
+              </div>
+            </div>
+            <input type="hidden" id="categoria_inventario" name="categoria_inventario">
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="dropdown w-100">
+              <button class="btn dropdown-toggle w-100 text-start mb-3" type="button" id="dropdownEstado" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="border-color: #c5c5c5;">
+                Estado
+              </button>
+              <div class="dropdown-menu w-100" aria-labelledby="dropdownEstado">
+                <a class="dropdown-item estado_inventario" href="" data-value="1">Nuevo</a>
+                <a class="dropdown-item estado_inventario" href="" data-value="2">Usado</a>
+                <a class="dropdown-item estado_inventario" href="" data-value="3">Averiado</a>
+              </div>
+            </div>
+            <input type="hidden" id="estado_inventario" name="estado_inventario">
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="form-floating mb-3">
+              <input type="text" name="cantidad" class="form-control" placeholder="Cantidad">
+              <label>Cantidad</label>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+             <div class="dropdown w-100">
+              <button class="btn dropdown-toggle w-100 text-start mb-3 "  type="button" id="dropdownUbicacion" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="border-color: #c5c5c5;">
+                Ubicación
+              </button>
+              <div class="dropdown-menu w-100" aria-labelledby="dropdownUbicacion">
+                <a class="dropdown-item ubicacion_inventario" href="" data-value="1">Almacén</a>
+                <a class="dropdown-item ubicacion_inventario" href="" data-value="2">Casa</a>
+                <a class="dropdown-item ubicacion_inventario" href="" data-value="3">Oficina</a>
+              </div>
+            </div>
+            <input type="hidden" id="ubicacion_inventario" name="ubicacion_inventario">
+          </div>
+          <div class="col-md-12 d-flex justify-content-end">
+            <div class="form-group">
+              <button type="submit" class="btn btn-success " style="border-radius: 5px;">Agregar Producto</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+
+
+
+
+
+    <div class="container">
+      <div class="mt-4 col-md-12 table-responsive table-hover align-middle" style="border: 3px; border-color: #614343;">
+        <table class="table table-bordered" style="border: 3px; border-color: #614343;">
+          <thead>
+            <tr>
+              <th>id</th>
+              <th>nombre</th>
+              <th>descripcion</th>
+              <th>categoria</th>
+              <th>Estado</th>
+              <th>Cantidad</th>
+              <th>Ubicacion</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% productos.forEach(product=> { %>
+              <tr>
+                <td>
+                  <%= product.id_inventario %>
+                </td>
+                <td>
+                  <%= product.nombre_producto %>
+                </td>
+                <td>
+                  <%= product.descripcion_producto %>
+                </td>
+                <td>
+                  <%= product.catNombre %>
+                </td>
+                <td>
+                  <%= product.nombre_estado %>
+                </td>
+                <td>
+                  <%= product.cantidad %>
+                </td>
+                <td>
+                  <%= product.descripcion %>
+                </td>
+                <td>
+                  <div class="d-flex gap-2">
+                  <a href="/update/<%= product.id_inventario %>" class="btn btn-sm btn-outline-warning">✏️</a>
+                  <a href="/delete/<%= product.id_inventario %>" class="btn btn-sm btn-outline-danger">🗑️</a>
+                  </div>
+                </td>
+              </tr>
+              <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+  </div>
+
+<style>
+.btn-dropdown {
+  border: 1px solid #dee2e6;
+  background-color: #fff;
+  border-radius: 8px;
+  height: 45px;
+}
+
+.table thead {
+  background-color: #343a40;
+  color: white;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+.btn {
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+</style>
+
+ <script>
+  const itemsCat = document.querySelectorAll('.categoria_inventario');
+  const buttonCat = document.getElementById('dropdownCategoria');
+  const inputHiddenCat = document.getElementById('categoria_inventario');
+
+  itemsCat.forEach(itemsCat => {
+    itemsCat.addEventListener('click', function(e) {
+      e.preventDefault();
+
+      const textoCat = this.textContent;
+      const valorCat = this.getAttribute('data-value');
+
+      // Cambiar texto del botón
+      buttonCat.textContent = textoCat;
+
+      // Guardar valor (1 o 2)
+      inputHiddenCat.value = valorCat;
+    });
+  });
+
+
+
+
+  const itemsEst = document.querySelectorAll('.estado_inventario');
+  const buttonEst = document.getElementById('dropdownEstado');
+  const inputHiddenEst = document.getElementById('estado_inventario');
+
+  itemsEst.forEach(itemsEst => {
+    itemsEst.addEventListener('click', function(e) {
+      e.preventDefault();
+
+      const textoEst = this.textContent;
+      const valorEst = this.getAttribute('data-value');
+
+      // Cambiar texto del botón
+      buttonEst.textContent = textoEst;
+
+      // Guardar valor (1 o 2)
+      inputHiddenEst.value = valorEst;
+    });
+  });
+
+
+
+
+  const itemsUbic = document.querySelectorAll('.ubicacion_inventario');
+  const buttonUbic = document.getElementById('dropdownUbicacion');
+  const inputHiddenUbic = document.getElementById('ubicacion_inventario');
+
+  itemsUbic.forEach(itemsUbic => {
+    itemsUbic.addEventListener('click', function(e) {
+      e.preventDefault();
+
+      const textoUbic = this.textContent;
+      const valorUbic = this.getAttribute('data-value');
+
+      // Cambiar texto del botón
+      buttonUbic.textContent = textoUbic;
+
+      // Guardar valor (1 o 2)
+      inputHiddenUbic.value = valorUbic;
+    });
+  });
+</script>
